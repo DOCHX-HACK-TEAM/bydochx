@@ -1,0 +1,2393 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bydochx - Siber Güvenlik & Yazılım İstihbarat Blogu</title>
+    <style>
+        /* Genel Ayarlar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a0a"/><path d="M0,50 L100,50" stroke="%232a2a2a" stroke-width="0.5" opacity="0.3"/><path d="M50,0 L50,100" stroke="%232a2a2a" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: 100px 100px;
+        }
+
+        /* Mor ve Siyah Renk Paleti - Siber Güvenlik Temalı */
+        :root {
+            --primary-magenta: #8a2be2;
+            --secondary-magenta: #9d4edd;
+            --dark-magenta: #6a1b9a;
+            --light-magenta: #a56eff;
+            --accent-purple: #7b2cbf;
+            --cyber-blue: #00bfff;
+            --cyber-green: #00ff80;
+            --cyber-red: #ff4d4d;
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+            --shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+            --gradient: linear-gradient(135deg, var(--primary-magenta), var(--accent-purple));
+            --cyber-gradient: linear-gradient(135deg, var(--cyber-blue), var(--primary-magenta));
+            --glow: 0 0 15px rgba(138, 43, 226, 0.5);
+            --terminal-bg: rgba(10, 10, 10, 0.8);
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--cyber-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.5);
+            border-color: rgba(0, 191, 255, 0.4);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--cyber-blue);
+            transform: translateY(-2px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyber-gradient);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Admin Panel Modal */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .admin-content {
+            background: var(--terminal-bg);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 191, 255, 0.5);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+            border-left: 4px solid var(--cyber-blue);
+            border-right: 4px solid var(--cyber-blue);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .admin-header h2 {
+            color: var(--cyber-blue);
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .close-admin {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .close-admin:hover {
+            color: var(--cyber-red);
+            background: rgba(255, 77, 77, 0.1);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--cyber-blue);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            color: white;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 0 5px rgba(0, 191, 255, 0.1);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--cyber-blue);
+            box-shadow: 0 0 0 2px rgba(0, 191, 255, 0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 191, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 191, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 191, 255, 0); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--cyber-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-right: 1rem;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.5);
+            background: linear-gradient(135deg, var(--cyber-blue), var(--primary-magenta));
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            padding: 0.8rem 1.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: var(--cyber-blue);
+            color: var(--cyber-blue);
+        }
+
+        .error-message {
+            color: var(--cyber-red);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Dashboard Tab */
+        .admin-dashboard {
+            padding: 2rem;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(20, 20, 20, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: var(--cyber-blue);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .recent-activity {
+            margin-bottom: 2rem;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(20, 20, 20, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid var(--cyber-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .activity-text {
+            color: var(--text-light);
+        }
+
+        .activity-time {
+            color: var(--cyber-blue);
+            font-size: 0.9rem;
+        }
+
+        .admin-projects {
+            margin-top: 2rem;
+        }
+
+        .admin-projects h3 {
+            color: var(--cyber-blue);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .project-item-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(20, 20, 20, 0.5);
+            border-radius: 8px;
+            border-left: 4px solid var(--cyber-blue);
+            border-right: 4px solid var(--cyber-blue);
+        }
+
+        .project-info-admin {
+            flex-grow: 1;
+        }
+
+        .project-title-admin {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-light);
+        }
+
+        .project-meta-admin {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .project-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-badge.security {
+            background: rgba(255, 77, 77, 0.2);
+            color: var(--cyber-red);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+        }
+
+        .project-badge.development {
+            background: rgba(0, 255, 128, 0.2);
+            color: var(--cyber-green);
+            border: 1px solid rgba(0, 255, 128, 0.3);
+        }
+
+        .project-badge.cyber {
+            background: rgba(0, 191, 255, 0.2);
+            color: var(--cyber-blue);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+        }
+
+        .project-actions-admin {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .project-actions-admin button {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.3px;
+        }
+
+        .edit-project-btn-admin {
+            background: rgba(0, 191, 255, 0.2);
+            color: var(--cyber-blue);
+        }
+
+        .delete-project-btn-admin {
+            background: rgba(255, 77, 77, 0.2);
+            color: var(--cyber-red);
+        }
+
+        .project-actions-admin button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+
+        .add-project-button {
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--cyber-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+        }
+
+        .add-project-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.5);
+            background: linear-gradient(135deg, var(--cyber-blue), var(--primary-magenta));
+        }
+
+        /* Projects Tab */
+        .projects-management {
+            margin-top: 1.5rem;
+        }
+
+        .add-project-form {
+            background: rgba(20, 20, 20, 0.5);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(20, 20, 20, 0.5);
+            border-radius: 8px;
+            border-left: 4px solid var(--cyber-blue);
+            border-right: 4px solid var(--cyber-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-info {
+            flex-grow: 1;
+        }
+
+        .project-title-edit {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .project-type {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(0, 191, 255, 0.2);
+            color: var(--cyber-blue);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(0, 255, 128, 0.2);
+            color: var(--cyber-green);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            border: 1px solid rgba(0, 255, 128, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .project-actions button {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.3px;
+        }
+
+        .edit-project-btn {
+            background: rgba(0, 191, 255, 0.2);
+            color: var(--cyber-blue);
+        }
+
+        .delete-project-btn {
+            background: rgba(255, 77, 77, 0.2);
+            color: var(--cyber-red);
+        }
+
+        .project-actions button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+
+        /* Modal for editing project */
+        .project-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .project-modal-content {
+            background: var(--terminal-bg);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 191, 255, 0.5);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+            border-left: 4px solid var(--cyber-blue);
+            border-right: 4px solid var(--cyber-blue);
+        }
+
+        .project-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .project-modal-header h2 {
+            color: var(--cyber-blue);
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .close-project-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .close-project-modal:hover {
+            color: var(--cyber-red);
+            background: rgba(255, 77, 77, 0.1);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--cyber-gradient);
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.5);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* File upload styling */
+        .file-upload-container {
+            margin-bottom: 1.5rem;
+            border: 2px dashed rgba(0, 191, 255, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-container:hover {
+            border-color: var(--cyber-blue);
+            background: rgba(0, 191, 255, 0.05);
+        }
+
+        .file-upload-icon {
+            color: var(--cyber-blue);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-upload-text {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload-input {
+            display: none;
+        }
+
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(0, 191, 255, 0.1);
+            border-radius: 5px;
+            border-left: 3px solid var(--cyber-blue);
+        }
+
+        .file-name {
+            color: var(--text-light);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .remove-file {
+            color: var(--cyber-red);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .remove-file:hover {
+            color: var(--cyber-red);
+            text-shadow: 0 0 5px rgba(255, 77, 77, 0.5);
+        }
+
+        /* Dark mode toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 191, 255, 0.2);
+            color: var(--cyber-blue);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--cyber-gradient);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 5%;
+            margin-top: 70px;
+            background: radial-gradient(circle at center, rgba(0, 191, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M0,100 L200,100" stroke="%2300bfff" stroke-width="0.5" opacity="0.1"/><path d="M100,0 L100,200" stroke="%2300bfff" stroke-width="0.5" opacity="0.1"/><path d="M50,50 L150,150" stroke="%2300bfff" stroke-width="0.5" opacity="0.1"/><path d="M50,150 L150,50" stroke="%2300bfff" stroke-width="0.5" opacity="0.1"/></svg>');
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--cyber-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+            letter-spacing: -2px;
+            animation: fadeInUp 1.5s ease-out;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            color: #ccc;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--cyber-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+            font-family: 'Courier New', monospace;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 191, 255, 0.5);
+            background: linear-gradient(135deg, var(--cyber-blue), var(--primary-magenta));
+        }
+
+        /* Blog Posts */
+        .blog-section {
+            padding: 5rem 5%;
+            background-color: #0a0a0a;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--cyber-blue);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--cyber-gradient);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .posts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .post-card {
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 191, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border-left: 4px solid var(--cyber-blue);
+            border-right: 4px solid var(--cyber-blue);
+        }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 191, 255, 0.3);
+            border-color: rgba(0, 191, 255, 0.3);
+        }
+
+        .post-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, var(--dark-magenta), var(--primary-magenta));
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .post-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cyber-gradient);
+            opacity: 0.3;
+            transition: opacity 0.4s ease;
+        }
+
+        .post-card:hover .post-image::after {
+            opacity: 0.5;
+        }
+
+        .post-content {
+            padding: 1.8rem;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-magenta);
+            font-size: 0.9rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .post-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            line-height: 1.3;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .post-excerpt {
+            color: #bbb;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light-magenta);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .read-more:hover {
+            color: var(--primary-magenta);
+            transform: translateX(5px);
+        }
+
+        .read-more::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover::after {
+            transform: translateX(3px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 15, 0.9);
+            padding: 3rem 5% 1rem;
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--cyber-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--cyber-gradient);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-column a:hover {
+            color: var(--cyber-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 191, 255, 0.1);
+            color: var(--text-light);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--cyber-gradient);
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            color: #777;
+            font-size: 0.9rem;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* Animasyonlar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 2%;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.95);
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .post-title {
+                font-size: 1.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .admin-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .admin-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .admin-tab {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-hero {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Scrollbar Stili */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--cyber-blue);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--cyber-green);
+        }
+
+        /* Gölge Efektleri */
+        .glow-effect {
+            position: relative;
+        }
+
+        .glow-effect::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, var(--cyber-blue), var(--accent-purple));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: blur(15px);
+        }
+
+        .glow-effect:hover::before {
+            opacity: 0.5;
+        }
+
+        /* Hover efekti için ekstra detay */
+        .post-card:hover .post-image {
+            transform: scale(1.03);
+            transition: transform 0.5s ease;
+        }
+
+        /* Banner */
+        .banner {
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.1);
+        }
+
+        .banner strong {
+            color: var(--cyber-blue);
+        }
+
+        /* Hakkında Bölümü */
+        .about-section {
+            padding: 5rem 5%;
+            background-color: #0a0a0a;
+            text-align: center;
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .about-section h2 {
+            color: var(--cyber-blue);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-weight: 300;
+            padding: 0 2rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 191, 255, 0.1);
+            color: var(--cyber-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 191, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+        }
+
+        /* Projeler Bölümü */
+        .projects-section {
+            padding: 5rem 5%;
+            background-color: #0a0a0a;
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .projects-section h2 {
+            color: var(--cyber-blue);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 191, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border-left: 4px solid var(--cyber-blue);
+            border-right: 4px solid var(--cyber-blue);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 191, 255, 0.3);
+            border-color: rgba(0, 191, 255, 0.3);
+        }
+
+        .project-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, var(--dark-magenta), var(--primary-magenta));
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .project-content {
+            padding: 1.8rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            line-height: 1.3;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .project-description {
+            color: #bbb;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--cyber-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .project-link:hover {
+            background: rgba(0, 191, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .project-link::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .project-link:hover::after {
+            transform: translateX(3px);
+        }
+        
+        /* Blog Info Section */
+        .blog-info {
+            padding: 3rem 5%;
+            background-color: #0a0a0a;
+            text-align: center;
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+        
+        .blog-info h2 {
+            color: var(--cyber-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-info p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ccc;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Bydochx</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#about">Hakkında</a></li>
+                <li><a href="#projects">Projeler</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-menu">☰</div>
+    </header>
+
+    <!-- Admin Panel Modal -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>Admin Giriş</h2>
+                <button class="close-admin" id="closeAdmin">&times;</button>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="text" id="username" placeholder="Kullanıcı adı girin!" required>
+                    <div class="error-message" id="usernameError">Geçersiz kullanıcı adı!</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" placeholder="Şifre girin!" required>
+                    <div class="error-message" id="passwordError">Geçersiz şifre!</div>
+                </div>
+                
+                <button type="submit" class="btn">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div class="admin-panel" id="adminDashboard" style="display: none;">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>Admin Paneli</h2>
+                <button class="close-admin" id="closeDashboard">&times;</button>
+            </div>
+            
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="dashboard">Dashboard</div>
+                <div class="admin-tab" data-tab="projects">Projeler</div>
+                <div class="admin-tab" data-tab="settings">Ayarlar</div>
+            </div>
+            
+            <!-- Dashboard Tab -->
+            <div class="admin-content-section active" id="dashboard">
+                <div class="admin-dashboard">
+                    <h3 style="color: var(--cyber-blue); margin-bottom: 1.5rem;">Genel Bilgiler</h3>
+                    
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <h4 style="color: var(--cyber-blue); margin-bottom: 0.5rem;">Toplam Yazılar</h4>
+                            <p class="stat-number">18</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 style="color: var(--cyber-blue); margin-bottom: 0.5rem;">Yorumlar</h4>
+                            <p class="stat-number">142</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 style="color: var(--cyber-blue); margin-bottom: 0.5rem;">Abone</h4>
+                            <p class="stat-number">892</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 style="color: var(--cyber-blue); margin-bottom: 0.5rem;">Ziyaretçi</h4>
+                            <p class="stat-number">24,756</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: var(--cyber-blue); margin-bottom: 1rem;">Son Aktiviteler</h3>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-text">Yeni yazı eklendi: "Zero-Day Exploit'lerin Yeni Teknikleri"</span>
+                            <span class="activity-time">2 saat önce</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-text">Yeni yorum alındı: "Harika bir analiz!"</span>
+                            <span class="activity-time">5 saat önce</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-text">Kullanıcı abone oldu: security_expert@domain.com</span>
+                            <span class="activity-time">1 gün önce</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-text">Yeni istihbarat kaynağı eklendi: GitHub Threat Intelligence Feed</span>
+                            <span class="activity-time">2 gün önce</span>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: var(--cyber-blue); margin-bottom: 1rem;">Yazılar</h3>
+                    <div class="admin-projects">
+                        <div class="project-list">
+                            <div class="project-item-admin">
+                                <div class="project-info-admin">
+                                    <h4 class="project-title-admin">Zero-Day Exploit'lerin Yeni Teknikleri: 2023 Güncellemesi</h4>
+                                    <div class="project-meta-admin">
+                                        <span class="project-badge security">Siber Güvenlik</span>
+                                        <span>15 Haziran 2023</span>
+                                    </div>
+                                </div>
+                                <div class="project-actions-admin">
+                                    <button class="edit-project-btn-admin">Düzenle</button>
+                                    <button class="delete-project-btn-admin">Sil</button>
+                                </div>
+                            </div>
+                            
+                            <div class="project-item-admin">
+                                <div class="project-info-admin">
+                                    <h4 class="project-title-admin">Android Uygulamalarında Reverse Engineering Yöntemleri</h4>
+                                    <div class="project-meta-admin">
+                                        <span class="project-badge development">Yazılım</span>
+                                        <span>8 Haziran 2023</span>
+                                    </div>
+                                </div>
+                                <div class="project-actions-admin">
+                                    <button class="edit-project-btn-admin">Düzenle</button>
+                                    <button class="delete-project-btn-admin">Sil</button>
+                                </div>
+                            </div>
+                            
+                            <div class="project-item-admin">
+                                <div class="project-info-admin">
+                                    <h4 class="project-title-admin">Web Assembly ile Tarayıcıda Gerçek Zamanlı İstihbarat Analizi</h4>
+                                    <div class="project-meta-admin">
+                                        <span class="project-badge cyber">Cyber İstihbarat</span>
+                                        <span>2 Haziran 2023</span>
+                                    </div>
+                                </div>
+                                <div class="project-actions-admin">
+                                    <button class="edit-project-btn-admin">Düzenle</button>
+                                    <button class="delete-project-btn-admin">Sil</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Projects Tab -->
+            <div class="admin-content-section" id="projects">
+                <div class="admin-dashboard">
+                    <h3 style="color: var(--cyber-blue); margin-bottom: 1.5rem;">Projeler Yönetimi</h3>
+                    
+                    <div class="add-project-form">
+                        <h4 style="color: var(--cyber-blue); margin-bottom: 1rem;">Yeni Proje Ekle</h4>
+                        <div class="form-group">
+                            <label for="projectTitle">Proje Başlığı</label>
+                            <input type="text" id="projectTitle" placeholder="Projenizin başlığını giriniz" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projectType">Proje Türü</label>
+                            <select id="projectType" required>
+                                <option value="">Tür seçin</option>
+                                <option value="security">Siber Güvenlik</option>
+                                <option value="development">Yazılım Geliştirme</option>
+                                <option value="research">Araştırma</option>
+                                <option value="tool">Araç</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projectDescription">Açıklama</label>
+                            <textarea id="projectDescription" placeholder="Projenin açıklamasını giriniz..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projectLink">Proje Linki (URL)</label>
+                            <input type="text" id="projectLink" placeholder="https://github.com/username/project veya https://example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projectFile">Proje Dosyası (ZIP, RAR, PDF)</label>
+                            <div class="file-upload-container" id="fileUploadContainer">
+                                <div class="file-upload-icon">📁</div>
+                                <div class="file-upload-text">Dosya yükle veya tıkla</div>
+                                <input type="file" class="file-upload-input" id="projectFile" accept=".zip,.rar,.pdf,.7z,.exe,.app">
+                            </div>
+                            <div id="uploadedFiles"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projectStatus">Durum</label>
+                            <select id="projectStatus" required>
+                                <option value="active">Aktif</option>
+                                <option value="completed">Tamamlandı</option>
+                                <option value="archived">Arşivlendi</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="button" id="addProjectBtn" class="btn">Projeyi Ekle</button>
+                            <button type="button" class="btn btn-secondary" id="clearProjectForm">Temizle</button>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: var(--cyber-blue); margin-bottom: 1rem;">Mevcut Projeler</h3>
+                    <div class="project-list" id="projectsList">
+                        <!-- Projeler buraya dinamik olarak eklenecek -->
+                        <div class="project-item-admin">
+                            <div class="project-info-admin">
+                                <h4 class="project-title-admin">Zero-Day Exploit Analyzer</h4>
+                                <div class="project-meta-admin">
+                                    <span class="project-badge security">Siber Güvenlik</span>
+                                    <span>Aktif</span>
+                                </div>
+                            </div>
+                            <div class="project-actions-admin">
+                                <button class="edit-project-btn-admin">Düzenle</button>
+                                <button class="delete-project-btn-admin">Sil</button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-item-admin">
+                            <div class="project-info-admin">
+                                <h4 class="project-title-admin">Mobile App Security Scanner</h4>
+                                <div class="project-meta-admin">
+                                    <span class="project-badge development">Yazılım</span>
+                                    <span>Tamamlandı</span>
+                                </div>
+                            </div>
+                            <div class="project-actions-admin">
+                                <button class="edit-project-btn-admin">Düzenle</button>
+                                <button class="delete-project-btn-admin">Sil</button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-item-admin">
+                            <div class="project-info-admin">
+                                <h4 class="project-title-admin">Threat Intelligence Dashboard</h4>
+                                <div class="project-meta-admin">
+                                    <span class="project-badge cyber">Cyber İstihbarat</span>
+                                    <span>Aktif</span>
+                                </div>
+                            </div>
+                            <div class="project-actions-admin">
+                                <button class="edit-project-btn-admin">Düzenle</button>
+                                <button class="delete-project-btn-admin">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div class="admin-content-section" id="settings">
+                <h3 style="color: var(--cyber-blue); margin-bottom: 1.5rem;">Site Ayarları</h3>
+                
+                <div class="form-group">
+                    <label for="siteTitle">Site Başlığı</label>
+                    <input type="text" id="siteTitle" value="Bydochx - Siber Güvenlik & Yazılım İstihbarat" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="siteDescription">Site Açıklaması</label>
+                    <textarea id="siteDescription" rows="3" required>Siber güvenlik, yazılım geliştirme ve istihbarat alanlarında derin teknik analizler sunan blog. Zero-day exploit'ler, reverse engineering, AI tabanlı tehdit tespiti ve mobil uygulama güvenliği üzerine yazılar.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="themeColor">Temel Renk</label>
+                    <input type="color" id="themeColor" value="#00bfff">
+                </div>
+                
+                <div class="form-group">
+                    <label for="authorName">Yazar Adı</label>
+                    <input type="text" id="authorName" value="Efe Gökçe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="authorBio">Yazar Hakkında</label>
+                    <textarea id="authorBio" rows="5" required>Merhaba, adım Efe Gökçe. İstanbul'da doğdum ve teknolojiye olan merakım, beni siber güvenlik ve yazılım dünyasına yönlendirdi. Siber güvenlik alanında özellikle istihbarat üzerine yoğunlaştım ve bu alanda derin bir uzmanlık kazandım. Yazılım konusunda ise web ve mobil uygulamalar ile ilgileniyorum. Hem front-end hem de back-end geliştirme konularında deneyim sahibiyim ve her iki alanda da projeler geliştiriyorum. Gelecek hedeflerim, hem iyi bir yazılımcı hem de iyi bir siber güvenlikçi olmaktır. Teknolojinin sürekli değişen dünyasında, her gün yeni şeyler öğrenerek kendimi geliştiriyorum. Aynı zamanda etik hacker grubu olan DOCHX HACK TEAM'in sahibiyim. Grubumuzla birlikte, siber güvenlik alanında bilgi paylaşımı yapıyor, zafiyet araştırmaları gerçekleştiriyor ve topluluğa katkıda bulunuyoruz.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailAddress">İletişim E-postası</label>
+                    <input type="email" id="emailAddress" value="info@bydochx.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="socialLinks">Sosyal Medya Bağlantıları</label>
+                    <input type="text" id="socialLinks" placeholder="Twitter, GitHub, LinkedIn bağlantılarını virgülle ayırarak girin">
+                </div>
+                
+                <div class="form-group">
+                    <button type="button" class="btn">Ayarları Kaydet</button>
+                    <button type="button" class="btn btn-secondary" id="resetSettings">Varsayılanlara Dön</button>
+                </div>
+                
+                <h3 style="color: var(--cyber-blue); margin: 2rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(0, 191, 255, 0.2);">Güvenlik</h3>
+                
+                <div class="form-group">
+                    <label for="password">Şifre Değiştir</label>
+                    <input type="password" id="password" placeholder="Yeni şifrenizi giriniz">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Şifreyi Onayla</label>
+                    <input type="password" id="confirmPassword" placeholder="Yeni şifrenizi tekrar giriniz">
+                </div>
+                
+                <div class="form-group">
+                    <button type="button" class="btn">Şifreyi Güncelle</button>
+                </div>
+                
+                <h3 style="color: var(--cyber-blue); margin: 2rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(0, 191, 255, 0.2);">API Ayarları</h3>
+                
+                <div class="form-group">
+                    <label for="threatIntelligenceAPI">Threat Intelligence API Anahtarı</label>
+                    <input type="text" id="threatIntelligenceAPI" placeholder="Enter your API key here...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="githubToken">GitHub Token</label>
+                    <input type="text" id="githubToken" placeholder="Enter your GitHub token for monitoring repositories...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ipInfoAPI">IP Info API Anahtarı</label>
+                    <input type="text" id="ipInfoAPI" placeholder="Enter your IP info API key...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Edit Modal -->
+    <div class="project-modal" id="projectModal">
+        <div class="project-modal-content">
+            <div class="project-modal-header">
+                <h2>Projeyi Düzenle</h2>
+                <button class="close-project-modal" id="closeProjectModal">&times;</button>
+            </div>
+            
+            <form id="editProjectForm">
+                <div class="form-group">
+                    <label for="editProjectTitle">Proje Başlığı</label>
+                    <input type="text" id="editProjectTitle" placeholder="Projenizin başlığını giriniz" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProjectType">Proje Türü</label>
+                    <select id="editProjectType" required>
+                        <option value="">Tür seçin</option>
+                        <option value="security">Siber Güvenlik</option>
+                        <option value="development">Yazılım Geliştirme</option>
+                        <option value="research">Araştırma</option>
+                        <option value="tool">Araç</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProjectDescription">Açıklama</label>
+                    <textarea id="editProjectDescription" placeholder="Projenin açıklamasını giriniz..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProjectLink">Proje Linki (URL)</label>
+                    <input type="text" id="editProjectLink" placeholder="https://github.com/username/project veya https://example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProjectFile">Proje Dosyası (ZIP, RAR, PDF)</label>
+                    <div class="file-upload-container" id="editFileUploadContainer">
+                        <div class="file-upload-icon">📁</div>
+                        <div class="file-upload-text">Dosya yükle veya tıkla</div>
+                        <input type="file" class="file-upload-input" id="editProjectFile" accept=".zip,.rar,.pdf,.7z,.exe,.app">
+                    </div>
+                    <div id="editUploadedFiles"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProjectStatus">Durum</label>
+                    <select id="editProjectStatus" required>
+                        <option value="active">Aktif</option>
+                        <option value="completed">Tamamlandı</option>
+                        <option value="archived">Arşivlendi</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn">Değişiklikleri Kaydet</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditProject">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span class="notification-icon">✓</span>
+        <span id="notificationText">İşlem başarıyla tamamlandı!</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <h1>Bydochx</h1>
+            <p>Siber Güvenlik, Yazılım Geliştirme ve İstihbarat Alanında Derin Teknik Analizler</p>
+            <a href="#blog" class="btn-hero">İstihbaratı Keşfet</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <h2>Hakkımda</h2>
+        <div class="about-content">
+            <p>Merhaba, adım Efe Gökçe. İstanbul'da doğdum ve teknolojiye olan merakım, beni siber güvenlik ve yazılım dünyasına yönlendirdi. Siber güvenlik alanında özellikle istihbarat üzerine yoğunlaştım ve bu alanda derin bir uzmanlık kazandım. Yazılım konusunda ise web ve mobil uygulamalar ile ilgileniyorum. Hem front-end hem de back-end geliştirme konularında deneyim sahibiyim ve her iki alanda da projeler geliştiriyorum. Gelecek hedeflerim, hem iyi bir yazılımcı hem de iyi bir siber güvenlikçi olmaktır. Teknolojinin sürekli değişen dünyasında, her gün yeni şeyler öğrenerek kendimi geliştiriyorum. Aynı zamanda etik hacker grubu olan DOCHX HACK TEAM'in sahibiyim. Grubumuzla birlikte, siber güvenlik alanında bilgi paylaşımı yapıyor, zafiyet araştırmaları gerçekleştiriyor ve topluluğa katkıda bulunuyoruz.</p>
+        </div>
+        
+        <div class="skills">
+            <div class="skill-tag">Siber Güvenlik</div>
+            <div class="skill-tag">Reverse Engineering</div>
+            <div class="skill-tag">Malware Analysis</div>
+            <div class="skill-tag">Android/iOS Güvenlik</div>
+            <div class="skill-tag">Web Security</div>
+            <div class="skill-tag">Python</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">React Native</div>
+            <div class="skill-tag">AI & ML</div>
+            <div class="skill-tag">Network Forensics</div>
+        </div>
+    </section>
+
+    <!-- Banner -->
+    <div class="banner">
+        <strong>🚨 Dikkat:</strong> Bu blogdan edinmiş olduğunuz bilgi veya programlar ile yapacağınız veya yapmış olduğunuz yasadışı olan herhangi bir durumda sorumluluk kabul etmiyoruz!
+    </div>
+
+    <!-- Blog Section -->
+    <section class="blog-section" id="blog">
+        <div class="section-title">
+            <h2>Yeni Yazılar</h2>
+        </div>
+        <div class="posts-container">
+            <!-- Post 1 -->
+            <article class="post-card glow-effect">
+                <div class="post-image"></div>
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 15 Haziran 2023</span>
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 12 Yorum</span>
+                        <span class="badge badge-security">Siber Güvenlik</span>
+                    </div>
+                    <h3 class="post-title">Zero-Day Exploit'lerin Yeni Teknikleri: 2023 Güncellemesi</h3>
+                    <p class="post-excerpt">Bu yazıda, 2023 yılında tespit edilen yeni zero-day exploit tekniklerini analiz ediyoruz. Özellikle Windows kernel exploitations ve browser sandbox bypass teknikleri üzerine odaklanıyoruz.</p>
+                    <a href="#" class="read-more">Devamını Oku</a>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post-card glow-effect">
+                <div class="post-image"></div>
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 8 Haziran 2023</span>
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 8 Yorum</span>
+                        <span class="badge badge-development">Yazılım</span>
+                    </div>
+                    <h3 class="post-title">Android Uygulamalarında Reverse Engineering Yöntemleri</h3>
+                    <p class="post-excerpt">Android uygulamalarının nasıl reverse engineer edileceğini adım adım inceliyoruz. APK dosyalarının ayrıştırılması, dex dosyalarının dönüştürülmesi ve Java kodunun analizi teknikleri.</p>
+                    <a href="#" class="read-more">Devamını Oku</a>
+                </div>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="post-card glow-effect">
+                <div class="post-image"></div>
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 2 Haziran 2023</span>
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 15 Yorum</span>
+                        <span class="badge badge-cyber">Cyber İstihbarat</span>
+                    </div>
+                    <h3 class="post-title">Web Assembly ile Tarayıcıda Gerçek Zamanlı İstihbarat Analizi</h3>
+                    <p class="post-excerpt">WebAssembly kullanarak tarayıcı içinde doğrudan istihbarat verilerini analiz etmenin avantajları ve teknik detayları. JavaScript ile entegrasyon ve performans optimizasyonları.</p>
+                    <a href="#" class="read-more">Devamını Oku</a>
+                </div>
+            </article>
+        </div>
+    </section>
+    
+    <!-- Blog Info Section -->
+    <section class="blog-info">
+        <h2>Siber Güvenlik & Yazılım İstihbarat</h2>
+        <p>Her yazım, siber güvenlikteki en son tehditleri, yazılım geliştirme süreçlerindeki kritik noktaları ve istihbarat toplama tekniklerini derinlemesine analiz eder. Bu platform, teknik bilginin paylaşımı ve akademik tartışmanın bir araya geldiği bir mekan olmayı hedefler.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <h2>Projelerim</h2>
+        <div class="projects-container" id="projectsDisplay">
+            <!-- Projeler buraya dinamik olarak eklenecek -->
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3 class="project-title">Zero-Day Exploit Analyzer</h3>
+                    <p class="project-description">Geliştirilmiş bir zero-day exploit analiz aracı. Gerçek zamanlı tehdit tespiti yapar.</p>
+                    <a href="https://github.com/bydochx/zero-day-analyzer" class="project-link">GitHub'da Gör</a>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3 class="project-title">Mobile App Security Scanner</h3>
+                    <p class="project-description">Android ve iOS uygulamaları için güvenlik tarama aracı. OWASP TOP 10 kontrolü yapar.</p>
+                    <a href="https://github.com/bydochx/mobile-security-scanner" class="project-link">GitHub'da Gör</a>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3 class="project-title">Threat Intelligence Dashboard</h3>
+                    <p class="project-description">Real-time threat intelligence verilerini görselleştiren dashboard. VirusTotal, AbuseIPDB entegrasyonu.</p>
+                    <a href="https://threat-dashboard.bydochx.com" class="project-link">Canlı Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Bydochx</h3>
+                <p>Siber güvenlik, yazılım geliştirme ve istihbarat alanlarında derin teknik analizler sunan blog. Zero-day exploit'ler, reverse engineering, AI tabanlı tehdit tespiti ve mobil uygulama güvenliği üzerine yazılar.</p>
+                <div class="social-links">
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect></svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Hızlı Linkler</h3>
+                <ul>
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#about">Hakkında</a></li>
+                    <li><a href="#projects">Projeler</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategoriler</h3>
+                <ul>
+                    <li><a href="#">Siber Güvenlik</a></li>
+                    <li><a href="#">Reverse Engineering</a></li>
+                    <li><a href="#">Yazılım Geliştirme</a></li>
+                    <li><a href="#">AI & Makine Öğrenmesi</a></li>
+                    <li><a href="#">İstihbarat Toplama</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Bülten</h3>
+                <p>Yeni yazılarımızdan haberdar olmak için e-posta adresinizi girin.</p>
+                <form style="margin-top: 1rem;">
+                    <input type="email" placeholder="E-posta adresiniz" style="width: 100%; padding: 0.8rem; margin-bottom: 0.8rem; background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(0, 191, 255, 0.2); color: white; border-radius: 5px; font-family: 'Courier New', monospace;">
+                    <button type="submit" style="width: 100%; padding: 0.8rem; background: var(--cyber-gradient); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-family: 'Courier New', monospace;">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Bydochx. Tüm hakları saklıdır. | Tasarım: Efe Gökce - DOCHX HACK TEAM
+        </div>
+    </footer>
+
+    <!-- Dark Mode Toggle Button -->
+    <div class="dark-mode-toggle" id="darkModeToggle">🌙</div>
+
+    <script>
+        // Admin Panel Giriş
+        document.querySelector('.logo').addEventListener('click', function() {
+            const adminPanel = document.getElementById('adminPanel');
+            adminPanel.style.display = 'flex';
+            document.getElementById('adminDashboard').style.display = 'none';
+        });
+
+        document.getElementById('closeAdmin').addEventListener('click', function() {
+            document.getElementById('adminPanel').style.display = 'none';
+        });
+
+        // Giriş Formu
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            // Kullanıcı adı ve şifre doğrulama
+            if (username === 'DOCHXHACKTEAM BURN' && password === 'DOCHXHACKTEAMBURN') {
+                // Giriş başarılı
+                document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'flex';
+                showNotification('Giriş başarılı! Admin paneline yönlendiriliyorsunuz.', 'success');
+            } else {
+                // Giriş başarısız
+                document.getElementById('usernameError').style.display = username !== 'DOCHXHACKTEAM BURN' ? 'block' : 'none';
+                document.getElementById('passwordError').style.display = password !== 'DOCHXHACKTEAMBURN' ? 'block' : 'none';
+                showNotification('Kullanıcı adı veya şifre hatalı!', 'error');
+            }
+        });
+
+        // Admin Dashboard Çıkış
+        document.getElementById('closeDashboard').addEventListener('click', function() {
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'flex';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('usernameError').style.display = 'none';
+            document.getElementById('passwordError').style.display = 'none';
+        });
+
+        // Admin Panel Sekmeleri
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Aktif sekme sınıfını kaldır
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.admin-content-section').forEach(section => section.classList.remove('active'));
+                
+                // Aktif sekme olarak ayarla
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Projeler Yönetimi
+        const projectsList = document.getElementById('projectsList');
+        const projectsDisplay = document.getElementById('projectsDisplay');
+        const addProjectBtn = document.getElementById('addProjectBtn');
+        const clearProjectForm = document.getElementById('clearProjectForm');
+        const fileUploadContainer = document.getElementById('fileUploadContainer');
+        const projectFileInput = document.getElementById('projectFile');
+        const uploadedFiles = document.getElementById('uploadedFiles');
+        
+        // Dosya yükleme işlemi
+        fileUploadContainer.addEventListener('click', () => {
+            projectFileInput.click();
+        });
+        
+        projectFileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                const fileName = file.name;
+                
+                // Dosya yüklendiğinde göster
+                const fileItem = document.createElement('div');
+                fileItem.className = 'uploaded-file';
+                fileItem.innerHTML = `
+                    <span class="file-name">${fileName}</span>
+                    <span class="remove-file">×</span>
+                `;
+                uploadedFiles.appendChild(fileItem);
+                
+                // Dosyayı kaldırma
+                fileItem.querySelector('.remove-file').addEventListener('click', () => {
+                    uploadedFiles.removeChild(fileItem);
+                    projectFileInput.value = '';
+                });
+            }
+        });
+        
+        // Proje ekleme
+        addProjectBtn.addEventListener('click', function() {
+            const title = document.getElementById('projectTitle').value;
+            const type = document.getElementById('projectType').value;
+            const description = document.getElementById('projectDescription').value;
+            const link = document.getElementById('projectLink').value;
+            const status = document.getElementById('projectStatus').value;
+            
+            if (!title || !type || !description) {
+                showNotification('Lütfen tüm zorunlu alanları doldurun!', 'error');
+                return;
+            }
+            
+            // Proje kartını oluştur
+            const projectCard = document.createElement('div');
+            projectCard.className = 'project-item-admin';
+            projectCard.innerHTML = `
+                <div class="project-info-admin">
+                    <h4 class="project-title-admin">${title}</h4>
+                    <div class="project-meta-admin">
+                        <span class="project-badge ${type === 'security' ? 'security' : type === 'development' ? 'development' : type === 'research' ? 'cyber' : 'cyber'}">${type === 'security' ? 'Siber Güvenlik' : type === 'development' ? 'Yazılım' : type === 'research' ? 'Araştırma' : 'Araç'}</span>
+                        <span>${status === 'active' ? 'Aktif' : status === 'completed' ? 'Tamamlandı' : 'Arşivlendi'}</span>
+                    </div>
+                </div>
+                <div class="project-actions-admin">
+                    <button class="edit-project-btn-admin">Düzenle</button>
+                    <button class="delete-project-btn-admin">Sil</button>
+                </div>
+            `;
+            
+            projectsList.appendChild(projectCard);
+            
+            // Siteye proje ekle
+            const siteProjectCard = document.createElement('div');
+            siteProjectCard.className = 'project-card';
+            siteProjectCard.innerHTML = `
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3 class="project-title">${title}</h3>
+                    <p class="project-description">${description}</p>
+                    <a href="${link || '#'}" class="project-link">${link ? (link.includes('github') ? 'GitHub\'da Gör' : 'Canlı Demo') : 'Proje Linki'}</a>
+                </div>
+            `;
+            projectsDisplay.appendChild(siteProjectCard);
+            
+            // Bildirim göster
+            showNotification(`"${title}" projesi başarıyla eklendi!`, 'success');
+            
+            // Formu temizle
+            document.getElementById('addProjectForm').reset();
+            uploadedFiles.innerHTML = '';
+            projectFileInput.value = '';
+        });
+        
+        // Formu temizle
+        clearProjectForm.addEventListener('click', function() {
+            document.getElementById('addProjectForm').reset();
+            uploadedFiles.innerHTML = '';
+            projectFileInput.value = '';
+        });
+        
+        // Proje düzenleme modalı
+        const projectModal = document.getElementById('projectModal');
+        const closeProjectModal = document.getElementById('closeProjectModal');
+        const editProjectForm = document.getElementById('editProjectForm');
+        const cancelEditProject = document.getElementById('cancelEditProject');
+        
+        // Dosya yükleme için düzenleme modalı
+        const editFileUploadContainer = document.getElementById('editFileUploadContainer');
+        const editProjectFileInput = document.getElementById('editProjectFile');
+        const editUploadedFiles = document.getElementById('editUploadedFiles');
+        
+        editFileUploadContainer.addEventListener('click', () => {
+            editProjectFileInput.click();
+        });
+        
+        editProjectFileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                const fileName = file.name;
+                
+                // Dosya yüklendiğinde göster
+                const fileItem = document.createElement('div');
+                fileItem.className = 'uploaded-file';
+                fileItem.innerHTML = `
+                    <span class="file-name">${fileName}</span>
+                    <span class="remove-file">×</span>
+                `;
+                editUploadedFiles.appendChild(fileItem);
+                
+                // Dosyayı kaldırma
+                fileItem.querySelector('.remove-file').addEventListener('click', () => {
+                    editUploadedFiles.removeChild(fileItem);
+                    editProjectFileInput.value = '';
+                });
+            }
+        });
+        
+        // Düzenle butonuna tıklanınca
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('edit-project-btn-admin')) {
+                const projectItem = e.target.closest('.project-item-admin');
+                const title = projectItem.querySelector('.project-title-admin').textContent;
+                const typeText = projectItem.querySelector('.project-badge').textContent;
+                const description = projectItem.querySelector('.project-meta-admin').innerHTML.split('</span>')[1].replace('<span>', '').trim();
+                const statusText = projectItem.querySelector('.project-meta-admin span:last-child').textContent;
+                
+                // Tür ve durum değerlerini ayarla
+                let typeValue = '';
+                switch(typeText) {
+                    case 'Siber Güvenlik': typeValue = 'security'; break;
+                    case 'Yazılım': typeValue = 'development'; break;
+                    case 'Araştırma': typeValue = 'research'; break;
+                    default: typeValue = '';
+                }
+                
+                let statusValue = '';
+                switch(statusText) {
+                    case 'Aktif': statusValue = 'active'; break;
+                    case 'Tamamlandı': statusValue = 'completed'; break;
+                    case 'Arşivlendi': statusValue = 'archived'; break;
+                    default: statusValue = '';
+                }
+                
+                // Formu doldur
+                document.getElementById('editProjectTitle').value = title;
+                document.getElementById('editProjectType').value = typeValue;
+                document.getElementById('editProjectDescription').value = description;
+                document.getElementById('editProjectStatus').value = statusValue;
+                
+                // Modalı göster
+                projectModal.style.display = 'flex';
+            }
+        });
+        
+        // Modalı kapat
+        closeProjectModal.addEventListener('click', () => {
+            projectModal.style.display = 'none';
+        });
+        
+        cancelEditProject.addEventListener('click', () => {
+            projectModal.style.display = 'none';
+        });
+        
+        // Formu gönder
+        editProjectForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('editProjectTitle').value;
+            const type = document.getElementById('editProjectType').value;
+            const description = document.getElementById('editProjectDescription').value;
+            const status = document.getElementById('editProjectStatus').value;
+            
+            if (!title || !type || !description) {
+                showNotification('Lütfen tüm zorunlu alanları doldurun!', 'error');
+                return;
+            }
+            
+            // Güncellenen projeyi bul
+            const projectItems = document.querySelectorAll('.project-item-admin');
+            let updatedProject = null;
+            
+            projectItems.forEach(item => {
+                if (item.querySelector('.project-title-admin').textContent === title) {
+                    updatedProject = item;
+                }
+            });
+            
+            if (updatedProject) {
+                // Proje öğesini güncelle
+                updatedProject.querySelector('.project-title-admin').textContent = title;
+                updatedProject.querySelector('.project-badge').textContent = type === 'security' ? 'Siber Güvenlik' : type === 'development' ? 'Yazılım' : type === 'research' ? 'Araştırma' : 'Araç';
+                updatedProject.querySelector('.project-meta-admin span:last-child').textContent = status === 'active' ? 'Aktif' : status === 'completed' ? 'Tamamlandı' : 'Arşivlendi';
+                
+                // Site projelerini güncelle
+                const siteProjects = document.querySelectorAll('.project-card');
+                siteProjects.forEach(project => {
+                    if (project.querySelector('.project-title').textContent === title) {
+                        project.querySelector('.project-title').textContent = title;
+                        project.querySelector('.project-description').textContent = description;
+                    }
+                });
+                
+                showNotification(`"${title}" projesi başarıyla güncellendi!`, 'success');
+                projectModal.style.display = 'none';
+                editUploadedFiles.innerHTML = '';
+                editProjectFileInput.value = '';
+            }
+        });
+        
+        // Silme işlemi
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('delete-project-btn-admin')) {
+                const projectItem = e.target.closest('.project-item-admin');
+                const title = projectItem.querySelector('.project-title-admin').textContent;
+                
+                if (confirm(`"${title}" projesini silmek istediğinizden emin misiniz?`)) {
+                    projectItem.remove();
+                    
+                    // Site projelerini sil
+                    const siteProjects = document.querySelectorAll('.project-card');
+                    siteProjects.forEach(project => {
+                        if (project.querySelector('.project-title').textContent === title) {
+                            project.remove();
+                        }
+                    });
+                    
+                    showNotification(`"${title}" projesi başarıyla silindi!`, 'success');
+                }
+            }
+        });
+        
+        // Bildirim Gösterme Fonksiyonu
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobil Menü
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Ana sayfa linklerine tıklama efekti
+        document.querySelectorAll('nav a, .btn-hero, .read-more, .project-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Navbar scroll efekti
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 191, 255, 0.2)';
+                header.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                header.style.boxShadow = 'none';
+                header.style.backgroundColor = 'rgba(10, 10, 10, 0.8)';
+            }
+        });
+
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                darkModeToggle.textContent = '☀️';
+                document.body.style.backgroundColor = '#1a1a1a';
+            } else {
+                darkModeToggle.textContent = '🌙';
+                document.body.style.backgroundColor = '#0a0a0a';
+            }
+        });
+    </script>
+</body>
+</html>
